@@ -1,0 +1,214 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isValidHexColor(val) {
+      return val is string && val.size() == 7 && val.matches('^#[0-9a-fA-F]{6}$');
+    }
+
+    function isValidWidgetConfig(w) {
+      return w is map
+        && w.keys().hasAll(['enabled', 'col', 'row', 'colSpan', 'rowSpan', 'variant'])
+        && w.keys().hasOnly(['enabled', 'col', 'row', 'colSpan', 'rowSpan', 'variant'])
+        && w.enabled is bool
+        && w.col is number && w.col >= 1 && w.col <= 12
+        && w.row is number && w.row >= 1 && w.row <= 4
+        && w.colSpan is number && w.colSpan >= 2 && w.colSpan <= 12
+        && w.rowSpan is number && w.rowSpan >= 1 && w.rowSpan <= 4
+        && w.variant is string && w.variant.size() >= 1 && w.variant.size() <= 32;
+    }
+
+    function isValidWidgetsMap(widgets) {
+      return widgets is map
+        && widgets.keys().hasAll(['clock', 'calendar', 'weather', 'note'])
+        && widgets.keys().hasOnly(['clock', 'calendar', 'weather', 'note'])
+        && isValidWidgetConfig(widgets.clock)
+        && isValidWidgetConfig(widgets.calendar)
+        && isValidWidgetConfig(widgets.weather)
+        && isValidWidgetConfig(widgets.note);
+    }
+
+    function isValidLauncherProfile(data) {
+      return data.keys().hasAll([
+          'ownerId', 'name', 'language', 'themeAccent',
+          'wallpaperId', 'customWallpaperUrl', 'wallpaperSource',
+          'screensaverIdleSec', 'screensaverTransitionSec', 'screensaverSource', 'screensaverShowClock',
+          'weatherCity', 'weatherLat', 'weatherLon',
+          'autoUpdateEnabled', 'autoUpdateIntervalSec',
+          'noteText', 'widgets', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'name', 'language', 'themeAccent',
+          'wallpaperId', 'customWallpaperUrl', 'wallpaperSource',
+          'screensaverIdleSec', 'screensaverTransitionSec', 'screensaverSource', 'screensaverShowClock',
+          'weatherCity', 'weatherLat', 'weatherLon',
+          'autoUpdateEnabled', 'autoUpdateIntervalSec',
+          'noteText', 'widgets', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 60
+        && data.language in ['fa', 'en']
+        && isValidHexColor(data.themeAccent)
+        && data.wallpaperId is string && data.wallpaperId.size() >= 1 && data.wallpaperId.size() <= 128
+        && data.customWallpaperUrl is string && data.customWallpaperUrl.size() <= 1000
+        && data.wallpaperSource in ['gallery', 'url', 'local_usb']
+        && data.screensaverIdleSec is number && data.screensaverIdleSec >= 15 && data.screensaverIdleSec <= 3600
+        && data.screensaverTransitionSec is number && data.screensaverTransitionSec >= 5 && data.screensaverTransitionSec <= 120
+        && data.screensaverSource in ['gallery', 'local_usb', 'mixed']
+        && data.screensaverShowClock is bool
+        && data.weatherCity is string && data.weatherCity.size() >= 1 && data.weatherCity.size() <= 80
+        && data.weatherLat is number && data.weatherLat >= -90 && data.weatherLat <= 90
+        && data.weatherLon is number && data.weatherLon >= -180 && data.weatherLon <= 180
+        && data.autoUpdateEnabled is bool
+        && data.autoUpdateIntervalSec is number && data.autoUpdateIntervalSec >= 30 && data.autoUpdateIntervalSec <= 3600
+        && data.noteText is string && data.noteText.size() <= 240
+        && isValidWidgetsMap(data.widgets)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isProfileOwner(profileId) {
+      return isValidId(profileId)
+        && exists(/databases/$(database)/documents/launcherProfiles/$(profileId))
+        && get(/databases/$(database)/documents/launcherProfiles/$(profileId)).data.ownerId == request.auth.uid;
+    }
+
+    function isValidTvAppShortcut(data) {
+      return data.keys().hasAll([
+          'ownerId', 'title', 'packageName', 'launchUrl',
+          'iconKey', 'accentColor', 'order', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'title', 'packageName', 'launchUrl',
+          'iconKey', 'accentColor', 'customIconUrl', 'order', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 40
+        && data.packageName is string && data.packageName.size() <= 120
+        && data.launchUrl is string && data.launchUrl.size() <= 500
+        && data.iconKey is string && data.iconKey.size() >= 1 && data.iconKey.size() <= 40
+        && isValidHexColor(data.accentColor)
+        && (!('customIconUrl' in data) || (data.customIconUrl is string && data.customIconUrl.size() <= 1000))
+        && data.order is number && data.order >= 0 && data.order <= 100
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCloudMediaItem(data) {
+      return data.keys().hasAll([
+          'ownerId', 'title', 'url', 'mediaType', 'usage',
+          'resolutionLabel', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'title', 'url', 'mediaType', 'usage',
+          'resolutionLabel', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 80
+        && data.url is string && data.url.size() >= 1 && data.url.size() <= 1000
+        && data.mediaType in ['image', 'video']
+        && data.usage in ['wallpaper', 'screensaver', 'both']
+        && data.resolutionLabel is string && data.resolutionLabel.size() <= 30
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /launcherProfiles/{profileId} {
+      allow get: if isSignedIn() && isValidId(profileId) && existing().ownerId == request.auth.uid;
+      allow list: if isSignedIn() && resource.data.ownerId == request.auth.uid;
+      allow create: if isSignedIn()
+        && isValidId(profileId)
+        && isValidLauncherProfile(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isSignedIn()
+        && isValidId(profileId)
+        && isValidLauncherProfile(incoming())
+        && existing().ownerId == request.auth.uid
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'name', 'language', 'themeAccent',
+            'wallpaperId', 'customWallpaperUrl', 'wallpaperSource',
+            'screensaverIdleSec', 'screensaverTransitionSec', 'screensaverSource', 'screensaverShowClock',
+            'weatherCity', 'weatherLat', 'weatherLon',
+            'autoUpdateEnabled', 'autoUpdateIntervalSec',
+            'noteText', 'updatedAt'
+          ]) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['widgets', 'noteText', 'updatedAt'])
+        );
+      allow delete: if isSignedIn() && isValidId(profileId) && existing().ownerId == request.auth.uid;
+
+      match /apps/{appId} {
+        allow get: if isSignedIn() && isValidId(appId) && isProfileOwner(profileId) && existing().ownerId == request.auth.uid;
+        allow list: if isSignedIn() && isProfileOwner(profileId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isSignedIn()
+          && isValidId(appId)
+          && isValidTvAppShortcut(incoming())
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && isProfileOwner(profileId);
+        allow update: if isSignedIn()
+          && isValidId(appId)
+          && isValidTvAppShortcut(incoming())
+          && isProfileOwner(profileId)
+          && existing().ownerId == request.auth.uid
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'title', 'packageName', 'launchUrl', 'iconKey', 'accentColor', 'customIconUrl', 'order', 'updatedAt'
+          ]);
+        allow delete: if isSignedIn() && isValidId(appId) && isProfileOwner(profileId) && existing().ownerId == request.auth.uid;
+      }
+
+      match /mediaItems/{mediaId} {
+        allow get: if isSignedIn() && isValidId(mediaId) && isProfileOwner(profileId) && existing().ownerId == request.auth.uid;
+        allow list: if isSignedIn() && isProfileOwner(profileId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isSignedIn()
+          && isValidId(mediaId)
+          && isValidCloudMediaItem(incoming())
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && isProfileOwner(profileId);
+        allow update: if isSignedIn()
+          && isValidId(mediaId)
+          && isValidCloudMediaItem(incoming())
+          && isProfileOwner(profileId)
+          && existing().ownerId == request.auth.uid
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'title', 'url', 'mediaType', 'usage', 'resolutionLabel', 'updatedAt'
+          ]);
+        allow delete: if isSignedIn() && isValidId(mediaId) && isProfileOwner(profileId) && existing().ownerId == request.auth.uid;
+      }
+    }
+  }
+}

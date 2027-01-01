@@ -1,0 +1,272 @@
+{
+  "entities": {
+    "LauncherProfile": {
+      "title": "LauncherProfile",
+      "description": "Cloud-synced Android TV Launcher profile containing widget layout, 4K wallpaper choice, screensaver settings, weather location, and auto-update preferences.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the profile owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Human-friendly TV profile name.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "language": {
+          "type": "string",
+          "enum": ["fa", "en"],
+          "description": "UI display language."
+        },
+        "themeAccent": {
+          "type": "string",
+          "description": "Hex accent color for TV focus ring and primary accents.",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "wallpaperId": {
+          "type": "string",
+          "description": "Selected built-in or media item wallpaper ID.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "customWallpaperUrl": {
+          "type": "string",
+          "description": "Optional direct 4K wallpaper URL.",
+          "minLength": 0,
+          "maxLength": 1000
+        },
+        "wallpaperSource": {
+          "type": "string",
+          "enum": ["gallery", "url", "local_usb"],
+          "description": "Active wallpaper source."
+        },
+        "screensaverIdleSec": {
+          "type": "number",
+          "description": "Idle seconds before launching screensaver (15 to 3600)."
+        },
+        "screensaverTransitionSec": {
+          "type": "number",
+          "description": "Seconds per screensaver slide (5 to 120)."
+        },
+        "screensaverSource": {
+          "type": "string",
+          "enum": ["gallery", "local_usb", "mixed"],
+          "description": "Media source for screensaver playback."
+        },
+        "screensaverShowClock": {
+          "type": "boolean",
+          "description": "Whether to show minimal floating clock on screensaver."
+        },
+        "weatherCity": {
+          "type": "string",
+          "description": "Display city name for weather widget.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "weatherLat": {
+          "type": "number",
+          "description": "Latitude for Open-Meteo weather query."
+        },
+        "weatherLon": {
+          "type": "number",
+          "description": "Longitude for Open-Meteo weather query."
+        },
+        "autoUpdateEnabled": {
+          "type": "boolean",
+          "description": "Whether the TV launcher polls for new AI Studio deployments automatically."
+        },
+        "autoUpdateIntervalSec": {
+          "type": "number",
+          "description": "Polling interval in seconds for OTA version check (30 to 3600)."
+        },
+        "noteText": {
+          "type": "string",
+          "description": "Personal ambient note or quote displayed in the note widget.",
+          "minLength": 0,
+          "maxLength": 240
+        },
+        "widgets": {
+          "type": "object",
+          "description": "Map of positioned home-screen widgets (clock, calendar, weather, note).",
+          "properties": {
+            "clock": { "type": "object" },
+            "calendar": { "type": "object" },
+            "weather": { "type": "object" },
+            "note": { "type": "object" }
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "language",
+        "themeAccent",
+        "wallpaperId",
+        "customWallpaperUrl",
+        "wallpaperSource",
+        "screensaverIdleSec",
+        "screensaverTransitionSec",
+        "screensaverSource",
+        "screensaverShowClock",
+        "weatherCity",
+        "weatherLat",
+        "weatherLon",
+        "autoUpdateEnabled",
+        "autoUpdateIntervalSec",
+        "noteText",
+        "widgets",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TvAppShortcut": {
+      "title": "TvAppShortcut",
+      "description": "Installed Android TV application shortcut or web launcher item.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "packageName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "launchUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "iconKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "accentColor": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "customIconUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1000
+        },
+        "order": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "packageName",
+        "launchUrl",
+        "iconKey",
+        "accentColor",
+        "order",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CloudMediaItem": {
+      "title": "CloudMediaItem",
+      "description": "Cloud-saved high-resolution 4K wallpaper or screensaver URL entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "mediaType": {
+          "type": "string",
+          "enum": ["image", "video"]
+        },
+        "usage": {
+          "type": "string",
+          "enum": ["wallpaper", "screensaver", "both"]
+        },
+        "resolutionLabel": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 30
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "url",
+        "mediaType",
+        "usage",
+        "resolutionLabel",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/launcherProfiles/{profileId}": {
+      "schema": { "$ref": "#/entities/LauncherProfile" },
+      "description": "User-owned Android TV Launcher profiles."
+    },
+    "/launcherProfiles/{profileId}/apps/{appId}": {
+      "schema": { "$ref": "#/entities/TvAppShortcut" },
+      "description": "App shortcuts belonging to a launcher profile."
+    },
+    "/launcherProfiles/{profileId}/mediaItems/{mediaId}": {
+      "schema": { "$ref": "#/entities/CloudMediaItem" },
+      "description": "Cloud URL 4K wallpapers and screensavers belonging to a launcher profile."
+    }
+  }
+}
