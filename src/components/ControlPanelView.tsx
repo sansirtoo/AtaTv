@@ -171,7 +171,7 @@ export const ControlPanelView: React.FC<{
   // Copy feedback & Android Studio wrapper builder
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [checkingOta, setCheckingOta] = useState(false);
-  const [wrapperUrlOverride, setWrapperUrlOverride] = useState('');
+  const [wrapperUrlOverride, setWrapperUrlOverride] = useState('https://sansirtoo.github.io/AtaTv/');
   const [wrapperPackageId, setWrapperPackageId] = useState('com.atabaktv.launcher');
   const [launchAsHome, setLaunchAsHome] = useState(false);
 
@@ -1947,7 +1947,7 @@ export const ControlPanelView: React.FC<{
                     dir="ltr"
                     value={wrapperUrlOverride}
                     onChange={(e) => setWrapperUrlOverride(e.target.value)}
-                    placeholder="https://username.github.io/atabak-tv/"
+                    placeholder="https://sansirtoo.github.io/AtaTv/"
                     className="w-full px-3 py-2 text-xs font-mono-tabular rounded-lg bg-[#050507] border border-white/10 text-white"
                   />
                 </div>

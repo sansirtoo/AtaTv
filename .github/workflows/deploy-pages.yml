@@ -37,7 +37,7 @@ jobs:
           {
             "buildId": "${SHORT_SHA}",
             "bootedAt": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
-            "appUrl": "",
+            "appUrl": "https://sansirtoo.github.io/AtaTv/",
             "mode": "github-pages"
           }
           EOF
