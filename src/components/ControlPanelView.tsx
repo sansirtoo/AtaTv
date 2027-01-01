@@ -1907,13 +1907,13 @@ export const ControlPanelView: React.FC<{
                   <ol className="text-xs text-zinc-300 space-y-2.5 list-decimal list-inside leading-relaxed">
                     <li>
                       {lang === 'fa'
-                        ? 'در Android Studio روی New Project کلیک کنید، گزینه Empty Views Activity را انتخاب کنید، Package name را برابر com.atabaktv.launcher، حداقل SDK را API 26 (Android 8.0) و Build language را Kotlin DSL (build.gradle.kts) بگذارید.'
-                        : 'In Android Studio choose New Project → Empty Views Activity, set Package name to com.atabaktv.launcher, Minimum SDK to API 26 (Android 8.0), and Build language to Kotlin DSL (build.gradle.kts).'}
+                        ? 'کد پروژه را به GitHub ارسال کنید و در مخزن گیت‌هاب مسیر Settings → Pages → Source: GitHub Actions را فعال کنید. فایل deploy-pages.yml خودش نسخه استاتیک و version.json را می‌سازد.'
+                        : 'Push this project to GitHub and enable Settings → Pages → Source: GitHub Actions. The included deploy-pages.yml workflow builds the static site and version.json automatically.'}
                     </li>
                     <li>
                       {lang === 'fa'
-                        ? 'آدرس پابلیش‌شده را پایین وارد کنید، سپس فقط فایل‌های AndroidManifest.xml و MainActivity.kt ساخته‌شده توسط Android Studio را جایگزین کنید (خط اول package را با نام پکیج پروژه خودتان یکی نگه دارید). فایل build.gradle.kts را کامل پاک نکنید؛ فقط مطمئن شوید minSdk = 26 است.'
-                        : 'Paste your published URL below, then replace only AndroidManifest.xml and the generated MainActivity.kt inside app/src/main/java/<your-package>/ (keep line 1 package matching your project). Do not overwrite your full build.gradle.kts—just verify minSdk = 26.'}
+                        ? 'آدرس GitHub Pages (مثل https://username.github.io/repo/) را پایین وارد کنید، سپس فقط AndroidManifest.xml و MainActivity.kt را در Android Studio جایگزین کنید (خط اول package را یکی نگه دارید و build.gradle.kts را پاک نکنید، فقط minSdk = 26 باشد).'
+                        : 'Paste your GitHub Pages URL (e.g. https://username.github.io/repo/) below, then replace only AndroidManifest.xml and MainActivity.kt in Android Studio (keep line 1 package matching and keep your build.gradle.kts with minSdk = 26).'}
                     </li>
                     <li>
                       {lang === 'fa'
@@ -1927,8 +1927,8 @@ export const ControlPanelView: React.FC<{
                     </li>
                     <li>
                       {lang === 'fa'
-                        ? 'برنامه Atabak tv را از لیست Apps روی Mi Box باز کنید و دسترسی حافظه/مدیا را تایید کنید تا هارد USB و تمام برنامه‌های نصب‌شده شناسایی شوند.'
-                        : 'Open Atabak tv from your Mi Box Apps row and grant media storage permission so installed apps and external USB 4K drives appear automatically.'}
+                        ? 'برنامه Atabak tv را از لیست Apps باز کنید؛ لانچر مستقیم از سرورهای GitHub بدون نیاز به اتصال به گوگل لود می‌شود و با هر push جدید روی GitHub خودکار آپدیت می‌گیرد.'
+                        : 'Open Atabak tv from your Apps row; it loads directly from GitHub servers without touching Google servers and auto-updates on every GitHub push.'}
                     </li>
                   </ol>
                 </div>
@@ -1939,15 +1939,15 @@ export const ControlPanelView: React.FC<{
                 <div>
                   <label className="text-xs text-zinc-400 block mb-1.5">
                     {lang === 'fa'
-                      ? 'آدرس پابلیش‌شده برنامه (Published AI Studio URL)'
-                      : 'Published AI Studio URL'}
+                      ? 'آدرس GitHub Pages (پیشنهادی بدون سرور گوگل)'
+                      : 'GitHub Pages URL (No Google Servers)'}
                   </label>
                   <input
                     type="url"
                     dir="ltr"
                     value={wrapperUrlOverride}
                     onChange={(e) => setWrapperUrlOverride(e.target.value)}
-                    placeholder={livePublishedUrl}
+                    placeholder="https://username.github.io/atabak-tv/"
                     className="w-full px-3 py-2 text-xs font-mono-tabular rounded-lg bg-[#050507] border border-white/10 text-white"
                   />
                 </div>

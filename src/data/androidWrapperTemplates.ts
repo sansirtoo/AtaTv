@@ -198,7 +198,7 @@ class MainActivity : ComponentActivity() {
                             <h2>Atabak tv could not load</h2>
                             <p style="color:#a1a1aa;">URL: ${'$'}{launcherUrl}</p>
                             <p style="color:#f87171;">Error: ${'$'}desc</p>
-                            <p style="color:#a1a1aa;">Check TV Wi-Fi connection and make sure the published URL opens publicly without login.</p>
+                            <p style="color:#a1a1aa;">Check TV Wi-Fi connection and make sure your GitHub Pages URL (or published URL) is accessible.</p>
                             </body></html>
                         """.trimIndent()
                         view?.loadDataWithBaseURL(null, html, "text/html", "UTF-8", null)

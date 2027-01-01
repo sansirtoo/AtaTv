@@ -79,7 +79,13 @@ export async function testConnection(): Promise<void> {
   }
 }
 
-testConnection();
+const isGitHubPagesHost =
+  typeof window !== 'undefined' &&
+  window.location.hostname.endsWith('.github.io');
+
+if (!isGitHubPagesHost) {
+  testConnection();
+}
 
 export async function signInWithGoogle() {
   return signInWithPopup(auth, googleProvider);

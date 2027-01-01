@@ -354,22 +354,29 @@ function LauncherAppShell() {
     };
   }, [profile.weatherCity, profile.weatherLat, profile.weatherLon]);
 
-  // Auto-Update OTA version check
+  // Auto-Update OTA version check (supports static GitHub Pages ./version.json and Express /api/version)
   const checkOtaVersion = useCallback(async () => {
-    try {
-      const res = await fetch('/api/version', { cache: 'no-store' });
-      if (!res.ok) return;
-      const info = (await res.json()) as VersionInfo;
-      setVersionInfo(info);
-      setInitialBuildId((prev) => {
-        if (!prev) return info.buildId;
-        if (prev !== info.buildId) {
-          setOtaPendingVersion(info.buildId);
-        }
-        return prev;
-      });
-    } catch {
-      // ignore network error while offline
+    const endpoints = ['./version.json', '/api/version'];
+    for (const endpoint of endpoints) {
+      try {
+        const res = await fetch(endpoint, { cache: 'no-store' });
+        if (!res.ok) continue;
+        const contentType = res.headers.get('content-type') || '';
+        if (!contentType.includes('application/json')) continue;
+        const info = (await res.json()) as VersionInfo;
+        if (!info?.buildId) continue;
+        setVersionInfo(info);
+        setInitialBuildId((prev) => {
+          if (!prev) return info.buildId;
+          if (prev !== info.buildId) {
+            setOtaPendingVersion(info.buildId);
+          }
+          return prev;
+        });
+        return;
+      } catch {
+        // try next endpoint silently while offline
+      }
     }
   }, []);
 

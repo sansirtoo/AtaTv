@@ -11,7 +11,7 @@ export const GALLERY_WALLPAPERS: GalleryWallpaper[] = [
     titleFa: 'صخره‌های سفید ساحلی',
     titleEn: 'Chalk Cliffs Coast',
     subtitle: 'Coastal Horizon · 4K UHD',
-    url: '/assets/aistudio/jonah-geurs-xyijWoiXFvQ-unsplash__1__c02fb0f5.jpg',
+    url: './assets/aistudio/jonah-geurs-xyijWoiXFvQ-unsplash__1__c02fb0f5.jpg',
     resolution: '4K UHD',
   },
   {
@@ -19,7 +19,7 @@ export const GALLERY_WALLPAPERS: GalleryWallpaper[] = [
     titleFa: 'عمارت بتنی روی آب',
     titleEn: 'Obsidian Water Pavilion',
     subtitle: 'Architectural Twilight · 4K UHD',
-    url: '/src/assets/images/tv_wall_obsidian_architecture_1797358893343.jpg',
+    url: './src/assets/images/tv_wall_obsidian_architecture_1797358893343.jpg',
     resolution: '3840 × 2160',
   },
   {
@@ -27,7 +27,7 @@ export const GALLERY_WALLPAPERS: GalleryWallpaper[] = [
     titleFa: 'قله‌های مه‌آلود آلپ',
     titleEn: 'Alpine Mist Horizon',
     subtitle: 'Blue Hour Ridge · 4K UHD',
-    url: '/src/assets/images/tv_wall_alpine_mist_1797358890581.jpg',
+    url: './src/assets/images/tv_wall_alpine_mist_1797358890581.jpg',
     resolution: '3840 × 2160',
   },
   {
@@ -35,7 +35,7 @@ export const GALLERY_WALLPAPERS: GalleryWallpaper[] = [
     titleFa: 'نشیمن نوردیک رو به آبدره',
     titleEn: 'Nordic Fjord Sanctuary',
     subtitle: 'Warm Minimal Interior · 4K UHD',
-    url: '/src/assets/images/tv_wall_nordic_interior_1797358890570.jpg',
+    url: './src/assets/images/tv_wall_nordic_interior_1797358890570.jpg',
     resolution: '3840 × 2160',
   },
   {
@@ -43,7 +43,7 @@ export const GALLERY_WALLPAPERS: GalleryWallpaper[] = [
     titleFa: 'تپه‌های شنی در گرگ‌ومیش',
     titleEn: 'Sculptural Desert Dunes',
     subtitle: 'Twilight Geometry · 4K UHD',
-    url: '/src/assets/images/tv_wall_desert_dunes_1797358890549.jpg',
+    url: './src/assets/images/tv_wall_desert_dunes_1797358890549.jpg',
     resolution: '3840 × 2160',
   },
   {
@@ -51,7 +51,7 @@ export const GALLERY_WALLPAPERS: GalleryWallpaper[] = [
     titleFa: 'صخره‌های اقیانوس آرام',
     titleEn: 'Basalt Sea Monoliths',
     subtitle: 'Long Exposure Dawn · 4K UHD',
-    url: '/src/assets/images/tv_wall_ocean_monolith_1797358891517.jpg',
+    url: './src/assets/images/tv_wall_ocean_monolith_1797358891517.jpg',
     resolution: '3840 × 2160',
   },
 ];
